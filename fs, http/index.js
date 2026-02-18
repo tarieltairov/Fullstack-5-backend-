@@ -64,18 +64,19 @@ const http = require('http');
 // / - root endpoint
 
 const server = http.createServer((req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+
   if (req.method === 'GET' && req.url === '/users') {
     const users = [
       { id: 1, name: 'Alex', age: 20 },
       { id: 2, name: 'Sam', age: 25 },
     ];
-
-    res.setHeader('Content-type', 'application/json');
-    res.end(JSON.stringify(users));
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify(users));
   }
 
-  res.write('hello backend');
-  res.end();
+  res.writeHead(404, { 'Content-Type': 'text/plain' });
+  res.end('Not found');
 });
 
 server.listen(3000, () => {
