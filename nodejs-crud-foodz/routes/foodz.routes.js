@@ -1,13 +1,20 @@
+const { getAll, getById, remove } = require('../controllers/foodz.controller');
+
 async function handleFoodzRoutes(req, res) {
   const urlParts = req.url.split('/');
   const id = urlParts[2] ? Number(urlParts[2]) : null;
 
   try {
     if (req.method === 'GET' && !id) {
-      res.writeHead(200, {
-        'Content-Type': 'application/json',
-      });
-      res.end(JSON.stringify([]));
+      return getAll(req, res);
+    }
+
+    if (req.method === 'GET' && id) {
+      return getById(req, res, id);
+    }
+
+    if (req.method === 'DELETE' && id) {
+      return remove(req, res, id);
     }
   } catch (error) {
     res.writeHead(500);
